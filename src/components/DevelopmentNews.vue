@@ -1,40 +1,45 @@
 <template>
-    <div class="row developmentNews widget">
+    <div class="flex justify-center items-center h-full">
         <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <h2><span class='ico'><i class="fas fa-laptop-code"></i></span> {{$t('developmentNews.header')}}</h2>
-                </div>
-                <div class="col-12">
-                    <h3>{{post.title}}</h3>
-                    <p>{{post.excerpt}}</p>
-                    <p>{{$t('developmentNews.readMorePreLink')}} <a :href="blogLink" target="_blank" rel="noopener noreferrer" @click="tracking('eightrayedsun blog')">{{$t('developmentNews.readMorePostLink')}}</a></p>
-                </div>
-            </div>
+            <IiCard class="bg-white dark:bg-dark-bg border border-blue-link dark:border-[#20425B]">
+                <h2 class="text-2xl font-raleway font-bold text-gray-900 dark:text-light-text mb-4">
+                    <span class='inline-block'><i class="fas fa-laptop-code"></i></span> {{$t('developmentNews.header')}}
+                </h2>
+                <h3 class="text-xl font-raleway font-bold text-gray-900 dark:text-light-text mb-2">{{post.title}}</h3>
+                <p class="text-gray-700 dark:text-light-text mb-3">{{post.excerpt}}</p>
+                <p class="text-gray-700 dark:text-light-text">
+                    {{$t('developmentNews.readMorePreLink')}} 
+                    <a :href="blogLink" target="_blank" rel="noopener noreferrer" @click="tracking('eightrayedsun blog')" class="text-blue-link dark:text-blue-link underline">
+                        {{$t('developmentNews.readMorePostLink')}}
+                    </a>
+                </p>
+            </IiCard>
         </div>
     </div>
 </template>
 
-<script>
+<script setup>
+import { IiCard } from '@eightrayedsun/iine';
 import { event } from 'vue-gtag';
+import { computed } from 'vue';
 
-export default {
-    name: 'DevelopmentNews',
-    props: ['post'],
-    methods: {
-        tracking(site) {
-            event('click', {
-                eventCategory: `Clicked ${site}`,
-                eventAction: 'click'
-            });
-        }
-    },
-    computed: {
-        blogLink() {
-            return `https://eightrayedsun.com/blog/${this.post.id}`;
-        }
+const props = defineProps({
+    post: {
+        type: Object,
+        required: true
     }
-};
+});
+
+function tracking(site) {
+    event('click', {
+        eventCategory: `Clicked ${site}`,
+        eventAction: 'click'
+    });
+}
+
+const blogLink = computed(() => {
+    return `https://eightrayedsun.com/blog/${props.post.id}`;
+});
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->

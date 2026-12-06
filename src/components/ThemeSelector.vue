@@ -1,14 +1,13 @@
 <template>
-    <div class="themeSelector">
-        <div class="btn-group" role="group" aria-label="Select Your Theme">
-            <button type="button" class="btn btn-light" @click="changeTheme('light')">Light</button>
-            <button type="button" class="btn btn-dark" @click="changeTheme('dark')">Dark</button>
-        </div>
+    <div class="flex justify-center gap-2">
+        <IiButton @click="changeTheme('light')" class="text-sm dark:text-light-text">Light</IiButton>
+        <IiButton @click="changeTheme('dark')" class="text-sm dark:text-light-text">Dark</IiButton>
     </div>
 </template>
 
 <script setup>
 import { useApplicationStore } from '@/store/useApplicationStore';
+import { IiButton } from '@eightrayedsun/iine';
 import { onMounted } from 'vue';
 
 const store = useApplicationStore()
@@ -51,9 +50,4 @@ onMounted(() => {
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped lang="scss">
-.themeSelector{
-    margin: 0 auto;
-    width: 50%;
-    text-align: center;
-}
 </style>

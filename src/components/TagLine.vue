@@ -1,5 +1,5 @@
 <template>
-    <p class="blockquote">
+    <p class="blockquote text-center italic text-gray-700 dark:text-light-text my-4">
         {{tagLine}}
     </p>
 </template>
