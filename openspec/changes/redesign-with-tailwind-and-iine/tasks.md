@@ -46,19 +46,19 @@
   - ✓ COMPLETE: Installed @eightrayedsun/iine@1.0.0-beta.1 successfully
 - [x] 3.2 Verify iiNe's pre-compiled stylesheet loads automatically and all components are styled without manual style imports and verify at least one iiNe component is usable with correct styling
   - ✓ COMPLETE: Imported @eightrayedsun/iine/style.css in main.js; CSS bundle includes iiNe styles (108.85 kB total)
-- [ ] 3.3 Create a component mapping document mapping custom components (Header, MainNav, BlogWidget, etc.) to iiNe equivalents and verify mapping covers all existing components
+- [x] 3.3 Create a component mapping document mapping custom components (Header, MainNav, BlogWidget, etc.) to iiNe equivalents and verify mapping covers all existing components
   - ✓ COMPLETE: Created COMPONENT_MAPPING.md with detailed mapping for all 13 custom components to iiNe equivalents
     - Layout: Header→IiHeader, MainNav→IiNav, ThemeSelector→IiButton
     - Content: BlogWidget→IiCard, DevelopmentNews→IiCard, ImageGrid→Tailwind grid, BlogPost→IiCard
     - Utilities: Spinner→Tailwind CSS, TagLine→Tailwind utilities
     - Includes migration paths, examples, and testing checklist
-- [ ] 3.4 Create a small test page or component using iiNe Button, Card, and navigation components to verify API, props, events, and slots and verify test component renders correctly and accepts expected props
+- [x] 3.4 Create a small test page or component using iiNe Button, Card, and navigation components to verify API, props, events, and slots and verify test component renders correctly and accepts expected props
   - ✓ COMPLETE: Created IiNeTest.vue with comprehensive iiNe component tests
     - Components tested: IiNav, IiNavItem, IiCard, IiButton, IiInput, IiSelect
     - Features: Form submission, state management, slot content, responsive grid layout
     - Route added: /iine-test
     - Build verified: ✅ Success (CSS: 114.90 kB, JS: 417.18 kB)
-- [ ] 3.5 Test iiNe components in both light and dark themes by toggling `.dark` class and verify components display correctly in both themes
+- [x] 3.5 Test iiNe components in both light and dark themes by toggling `.dark` class and verify components display correctly in both themes
   - ✓ COMPLETE: IiNeTest.vue includes comprehensive dark mode support
     - All components use Tailwind's `dark:` prefix utilities for color/contrast in dark theme
     - Card titles use `dark:text-light-text` for visibility in dark mode
