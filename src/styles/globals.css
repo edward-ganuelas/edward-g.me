@@ -2,6 +2,9 @@
 
 @import "tailwindcss";
 
+@config "../../tailwind.config.js";
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Dark mode overrides */
 .dark {
   color-scheme: dark;

@@ -9,50 +9,45 @@
         </div>
         <div class="grid grid-cols-1 md:grid-cols-8 gap-4 mb-6 border-t border-blue-link dark:border-[#20425B] py-4">
             <div class="col-span-full md:col-span-6 md:col-start-2">
-                <nav class="w-full">
-                    <ul class="flex flex-wrap gap-0">
-                        <li class="flex-1 text-center border-r border-blue-link dark:border-[#20425B] last:border-r-0">
-                            <router-link 
-                                to="/about/" 
-                                class="text-blue-link dark:text-blue-link hover:underline block py-2"
-                                :class="$route.path === '/about/' || $route.path === '/about' ? 'text-gray-900 dark:text-light-text cursor-default no-underline' : ''"
-                            >
-                                <span class="text-lg mr-2"><i class="fas fa-user"></i></span>
-                                {{$t('about.nav.bio')}}
-                            </router-link>
-                        </li>
-                        <!-- <li class="flex-1 text-center border-r border-blue-link dark:border-[#20425B] last:border-r-0">
-                            <router-link to="/about/facts" class="text-blue-link dark:text-blue-link hover:underline block py-2">
-                                <span class="text-lg mr-2"><i class="fas fa-info-circle"></i></span>
-                                {{$t('about.nav.facts')}}
-                            </router-link>
-                        </li> -->
-                        <li class="flex-1 text-center border-r border-blue-link dark:border-[#20425B] last:border-r-0">
-                            <router-link 
-                                to="/about/about-site" 
-                                class="text-blue-link dark:text-blue-link hover:underline block py-2"
-                                :class="$route.path === '/about/about-site' ? 'text-gray-900 dark:text-light-text cursor-default no-underline' : ''"
-                            >
-                                <span class="text-lg mr-2"><i class="fas fa-asterisk"></i></span>
-                                {{$t('about.nav.aboutSite')}}
-                            </router-link>
-                        </li>
-                    </ul>
-                </nav>
-            </div>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-8 gap-4">
-            <div class="col-span-full md:col-span-6 md:col-start-2">
-                <router-view />
+                <IiTabs
+                    id="about-tabs"
+                    label="About sections"
+                    :tabs="aboutTabs"
+                    :model-value="activeTab"
+                    @update:model-value="selectTab"
+                    class="w-full [&_.iine-tablist]:justify-stretch [&_.iine-tab]:flex-1 [&_.iine-tab]:text-blue-link dark:[&_.iine-tab]:text-blue-300"
+                >
+                    <template #bio>
+                        <router-view v-if="activeTab === 'bio'" />
+                    </template>
+                    <template #about-site>
+                        <router-view v-if="activeTab === 'about-site'" />
+                    </template>
+                </IiTabs>
             </div>
         </div>
     </div>
 </template>
 
 <script setup>
-import { useRoute } from 'vue-router';
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useRoute, useRouter } from 'vue-router';
+import { IiTabs } from '@eightrayedsun/iine';
 
 const route = useRoute();
+const router = useRouter();
+const { t } = useI18n();
+const aboutTabs = computed(() => [
+    { id: 'bio', label: t('about.nav.bio') },
+    { id: 'about-site', label: t('about.nav.aboutSite') }
+]);
+const activeTab = computed(() => route.name === 'AboutSite' ? 'about-site' : 'bio');
+
+function selectTab(tab) {
+    router.push(tab === 'about-site' ? { name: 'AboutSite' } : { name: 'Bio' });
+}
+
 const meta =  {
     title: 'About',
     description: 'Personal Site of Edward Ganuelas',
@@ -82,7 +77,3 @@ const head = {
     }
 };
 </script>
-
-<!-- Add "scoped" attribute to limit CSS to this component only -->
-<style scoped lang="scss">
-</style>

@@ -11,7 +11,6 @@
                 <ul class="space-y-2 text-gray-700 dark:text-light-text">
                     <li><a href="https://github.com/edward-ganuelas/hila" target="_blank" rel="noopener" class="text-blue-link dark:text-blue-link underline">Hila</a></li>
                     <li><a href="https://babeljs.io/" target="_blank" rel="noopener" class="text-blue-link dark:text-blue-link underline">Babel.js</a></li>
-                    <li><a href="https://getbootstrap.com/" target="_blank" rel="noopener" class="text-blue-link dark:text-blue-link underline">Bootstrap</a></li>
                     <li><a href="https://www.chaijs.com/" target="_blank" rel="noopener" class="text-blue-link dark:text-blue-link underline">Chai.js</a></li>
                     <li><a href="https://www.docker.com/" target="_blank" rel="noopener" class="text-blue-link dark:text-blue-link underline">Docker</a></li>
                     <li><a href="https://eslint.org/" target="_blank" rel="noopener" class="text-blue-link dark:text-blue-link underline">ESLint</a></li>

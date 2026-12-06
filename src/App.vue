@@ -1,16 +1,14 @@
 <template>
-    <div class="bg-white dark:bg-dark-bg text-gray-900 dark:text-light-text">
+    <div class="min-h-screen bg-white dark:bg-dark-bg text-gray-900 dark:text-light-text">
         <header-component ref="header" />
-        <main-nav />
-        <div id="page-wrap" class="content-wrapper">
+        <main id="page-wrap" class="content-wrapper">
             <router-view />
-        </div>
+        </main>
     </div>
 </template>
 
 <script setup>
 import HeaderComponent from '@/components/Header.vue';
-import MainNav from '@/components/MainNav.vue';
 import _ from 'lodash';
 import { onMounted } from 'vue';
 import { useApplicationStore } from '@/store/useApplicationStore';
@@ -41,10 +39,7 @@ body {
 body, #app{
 }
 #app {
-    @media (min-width: 1024px) {
-        max-height: 100vh;
-        overflow: hidden;
-    }
+    min-height: 100vh;
 }
 h1,
 h2,
@@ -75,12 +70,7 @@ a {
     margin-bottom: 18px;
 }
 .content-wrapper {
-    @media (min-width: 1024px) {
-        max-height: calc(100vh - 185px);
-        overflow-y: auto;
-        height: 100vh;
-        display: flex;
-    }
+    display: flex;
 }
 .widget {
     display: flex;
