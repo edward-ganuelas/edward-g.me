@@ -4,6 +4,10 @@
 
 Built on Vue.js and vue-cli 3
 
+## Requirements
+
+- **Node.js:** 26.x LTS or higher
+- **Yarn:** 1.22.x or higher
 
 ## Build Setup
 
