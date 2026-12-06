@@ -119,4 +119,17 @@ h1 {
     }
 }
 
+:global(.dark) {
+    .theme-toggle{
+        background-color: #1900ff;
+        border-color: #1900ff;
+        color: #C0C0C0;
+    }
+    h1{
+        a{
+        color: #C0C0C0!important;
+        }
+    }
+}
+
 </style>

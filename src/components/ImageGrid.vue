@@ -123,4 +123,12 @@ label {
         color: #C0C0C0;
     }
 }
+
+:global(.dark) {
+    .btn.btn-primary{
+        background-color: #1900ff;
+        border-color: #1900ff;
+        color: #C0C0C0;
+    }
+}
 </style>

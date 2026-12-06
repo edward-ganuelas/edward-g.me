@@ -105,10 +105,9 @@ onBeforeMount(async () => {
 .blog-post {
     width: 100%;
 }
-.dark-theme{
-    .blog-post{
-        height: 100vh;
-    }
+
+:global(.dark) .blog-post{
+    height: 100vh;
 }
 
 </style>

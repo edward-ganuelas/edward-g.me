@@ -1,5 +1,5 @@
 <template>
-    <div v-bind:class="[{'dark-theme': darkTheme}]">
+    <div class="bg-white dark:bg-dark-bg text-gray-900 dark:text-light-text">
         <header-component ref="header" />
         <main-nav />
         <div id="page-wrap" class="content-wrapper">
@@ -12,12 +12,15 @@
 import HeaderComponent from '@/components/Header.vue';
 import MainNav from '@/components/MainNav.vue';
 import _ from 'lodash';
-import { ref, computed } from 'vue';
+import { onMounted } from 'vue';
 import { useApplicationStore } from '@/store/useApplicationStore';
 
 const store = useApplicationStore()
 
-const darkTheme = computed(() => store.isDarkTheme )
+// Initialize dark mode from localStorage/HTML class on app mount
+onMounted(() => {
+    store.initDarkMode();
+})
 </script>
 
 <style lang="scss">
@@ -41,21 +44,6 @@ body {
     }
 }
 body, #app{
-    .dark-theme, .dark{
-        background-color: #010617;
-        color: #e6e4e4;
-        a{
-            color: #20425B
-        }
-        .card{
-            background-color: #010617;
-            border-color: #20425B;
-        }
-        .theme-toggle{
-            background-color: #bd471a;
-            border-color: #f78703;
-        }
-    }
 }
 #app {
     @media (min-width: 1024px) {
@@ -70,6 +58,10 @@ h4 {
     font-family: "Raleway", sans-serif;
 }
 a {
+    color: #0066ff;
+}
+
+:global(.dark) a {
     color: #0066ff;
 }
 .dissapear {
@@ -95,6 +87,11 @@ a {
         background-color: $buttonGrey;
         border-color: $buttonGrey;
     }
+}
+
+:global(.dark) .card {
+    background-color: #010617;
+    border-color: #20425B;
 }
 .subIntro {
     margin-bottom: 18px;
