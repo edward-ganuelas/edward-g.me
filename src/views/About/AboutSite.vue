@@ -8,7 +8,7 @@
             <div class="card-body">
                 <p>{{$t('about.aboutSite.tagLine')}}</p>
                 <ul>
-                    <li><a href="https://github.com/axios/axios" target="_blank" rel="noopener">Axios</a></li>
+                    <li><a href="https://github.com/edward-ganuelas/hila" target="_blank" rel="noopener">Hila</a></li>
                     <li><a href="https://babeljs.io/" target="_blank" rel="noopener">Babel.js</a></li>
                     <li><a href="https://getbootstrap.com/" target="_blank" rel="noopener">Bootstrap</a></li>
                     <li><a href="https://www.chaijs.com/" target="_blank" rel="noopener">Chai.js</a></li>

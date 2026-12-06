@@ -23,7 +23,7 @@
 </template>
 
 <script setup>
-import axios from 'axios';
+import hila from '@eightrayedsun/hila';
 import _ from 'lodash';
 import TagLine from '@/components/TagLine.vue';
 import { ref, onBeforeMount } from 'vue';
@@ -37,7 +37,7 @@ const selectedTagLine = ref('');
 const taglineIterator = ref({});
 
 async function getContent() {
-    axios.get('static/json/header.json').then((x) => {
+    hila.get('static/json/header.json').then((x) => {
         content.value = x.data.content;
         tagLines.value = x.data.content.tagLines;
         setTagLine();

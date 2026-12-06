@@ -13,8 +13,8 @@
   },
   "dependencies": {
     "@directus/sdk-js": "^6.0.0-alpha.6",
+    "@eightrayedsun/hila": "1.0.0-alpha.1",
     "@vitejs/plugin-vue": "^5.2.1",
-    "axios": "1.8",
     "babel-polyfill": "^6.26.0",
     "bootstrap": "^5.3.3",
     "lodash": "^4.17.21",
