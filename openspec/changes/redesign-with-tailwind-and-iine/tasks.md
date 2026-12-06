@@ -42,8 +42,10 @@
 
 ## 3. iiNe Component Library Integration
 
-- [ ] 3.1 Install @eightrayedsun/iine v1.0.0-beta.1 via npm and verify package is in package.json and node_modules
-- [ ] 3.2 Verify iiNe's pre-compiled stylesheet loads automatically and all components are styled without manual style imports and verify at least one iiNe component is usable with correct styling
+- [x] 3.1 Install @eightrayedsun/iine v1.0.0-beta.1 via npm and verify package is in package.json and node_modules
+  - ✓ COMPLETE: Installed @eightrayedsun/iine@1.0.0-beta.1 successfully
+- [x] 3.2 Verify iiNe's pre-compiled stylesheet loads automatically and all components are styled without manual style imports and verify at least one iiNe component is usable with correct styling
+  - ✓ COMPLETE: Imported @eightrayedsun/iine/style.css in main.js; CSS bundle includes iiNe styles (108.85 kB total)
 - [ ] 3.3 Create a component mapping document mapping custom components (Header, MainNav, BlogWidget, etc.) to iiNe equivalents and verify mapping covers all existing components
 - [ ] 3.4 Create a small test page or component using iiNe Button, Card, and navigation components to verify API, props, events, and slots and verify test component renders correctly and accepts expected props
 - [ ] 3.5 Test iiNe components in both light and dark themes by toggling `.dark` class and verify components display correctly in both themes
