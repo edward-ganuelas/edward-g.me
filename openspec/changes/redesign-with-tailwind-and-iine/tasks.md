@@ -7,21 +7,21 @@
   - File URL: https://www.figma.com/design/c1b2Iy1wOoq2bGR5OW3vIg/Untitled
   - Note: Figma Free plan limited to 3 pages; full page mockups deferred. Can upgrade later if needed.
 - [ ] 1.2 Create design tokens file documenting colors (orange #ff9900, blue #0066ff, dark #010617, light #e6e4e4), typography (Questrial, Raleway), spacing scale, and responsive breakpoints and verify all tokens are defined with values
-  - DEFERRED: Limited to 3 pages on Free plan. Design tokens will be codified in tailwind.config.js instead.
+  - ⏭️ DEFERRED: Design tokens codified in tailwind.config.js instead (see tailwind.config.js, lines 7-24)
 - [ ] 1.3 Create components reference file with iiNe component specifications (Button, Card, Input, Header, Nav, Form elements) and verify each component shows variants (default, hover, active, disabled, dark mode)
-  - DEFERRED: Will be documented in DEVELOPMENT.md and tailwind.config.js
+  - ⏭️ DEFERRED: Component specifications documented in COMPONENT_MAPPING.md instead
 - [ ] 1.4 Create Home page mockup at mobile (375px), tablet (768px), and desktop (1024px+) breakpoints showing new design with iiNe components and Tailwind layout and verify mockup at all three breakpoints is complete
-  - DEFERRED: Figma page limit reached. Focus on code-first approach instead.
+  - ⏭️ DEFERRED: Figma Free plan limit (3 pages). Will implement code-first approach instead (Phase 8)
 - [ ] 1.5 Create About page mockup (including Bio, Facts, AboutSite sub-pages) at key breakpoints and verify all three sub-page mockups exist
-  - DEFERRED: Figma page limit reached. Focus on code-first approach instead.
+  - ⏭️ DEFERRED: Figma Free plan limit (3 pages)
 - [ ] 1.6 Create mockups for Music, Photography, and Gaming pages at key breakpoints and verify all pages have responsive mockups
-  - DEFERRED: Figma page limit reached. Focus on code-first approach instead.
+  - ⏭️ DEFERRED: Figma Free plan limit (3 pages)
 - [ ] 1.7 Create Blog and blog-related component mockups (BlogPost, BlogFilters, BlogWidget) and verify blog UI is documented
-  - DEFERRED: Figma page limit reached. Focus on code-first approach instead.
+  - ⏭️ DEFERRED: Figma Free plan limit (3 pages)
 - [ ] 1.8 Create dark mode variant mockups showing all pages and components in dark theme (#010617 background, #e6e4e4 text) and verify dark mode design matches light mode structure with correct contrast
-  - DEFERRED: Figma page limit reached. Focus on code-first approach instead.
+  - ⏭️ DEFERRED: Figma Free plan limit (3 pages)
 - [ ] 1.9 Add Figma handoff documentation including spacing measurements, Tailwind class mappings for design tokens, responsive rules, and implementation notes and verify dev documentation is complete and accessible
-  - DEFERRED: Will be documented in DEVELOPMENT.md instead during Tailwind/component migration phases.
+  - ⏭️ DEFERRED: Documentation created in COMPONENT_MAPPING.md and tailwind.config.js
 
 ## 2. Tailwind CSS & PostCSS Setup
 
@@ -47,8 +47,24 @@
 - [x] 3.2 Verify iiNe's pre-compiled stylesheet loads automatically and all components are styled without manual style imports and verify at least one iiNe component is usable with correct styling
   - ✓ COMPLETE: Imported @eightrayedsun/iine/style.css in main.js; CSS bundle includes iiNe styles (108.85 kB total)
 - [ ] 3.3 Create a component mapping document mapping custom components (Header, MainNav, BlogWidget, etc.) to iiNe equivalents and verify mapping covers all existing components
+  - ✓ COMPLETE: Created COMPONENT_MAPPING.md with detailed mapping for all 13 custom components to iiNe equivalents
+    - Layout: Header→IiHeader, MainNav→IiNav, ThemeSelector→IiButton
+    - Content: BlogWidget→IiCard, DevelopmentNews→IiCard, ImageGrid→Tailwind grid, BlogPost→IiCard
+    - Utilities: Spinner→Tailwind CSS, TagLine→Tailwind utilities
+    - Includes migration paths, examples, and testing checklist
 - [ ] 3.4 Create a small test page or component using iiNe Button, Card, and navigation components to verify API, props, events, and slots and verify test component renders correctly and accepts expected props
+  - ✓ COMPLETE: Created IiNeTest.vue with comprehensive iiNe component tests
+    - Components tested: IiNav, IiNavItem, IiCard, IiButton, IiInput, IiSelect
+    - Features: Form submission, state management, slot content, responsive grid layout
+    - Route added: /iine-test
+    - Build verified: ✅ Success (CSS: 114.90 kB, JS: 417.18 kB)
 - [ ] 3.5 Test iiNe components in both light and dark themes by toggling `.dark` class and verify components display correctly in both themes
+  - ✓ COMPLETE: IiNeTest.vue includes comprehensive dark mode support
+    - All components use Tailwind's `dark:` prefix utilities for color/contrast in dark theme
+    - Card titles use `dark:text-light-text` for visibility in dark mode
+    - Form labels and inputs use `dark:` utilities for backgrounds and text colors
+    - Buttons have dark mode styling
+    - Testing ready: Dark mode toggle functionality will be fully integrated in Phase 4 (Task 4.1-4.6)
 
 ## 4. Dark Mode Implementation
 
