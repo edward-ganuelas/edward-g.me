@@ -1,0 +1,110 @@
+# Tasks
+
+## 1. Figma Design System Creation
+
+- [ ] 1.1 Use Figma MCP to create a Figma project for edward-g.me design system and verify project is accessible
+- [ ] 1.2 Create design tokens file documenting colors (orange #ff9900, blue #0066ff, dark #010617, light #e6e4e4), typography (Questrial, Raleway), spacing scale, and responsive breakpoints and verify all tokens are defined with values
+- [ ] 1.3 Create components reference file with iiNe component specifications (Button, Card, Input, Header, Nav, Form elements) and verify each component shows variants (default, hover, active, disabled, dark mode)
+- [ ] 1.4 Create Home page mockup at mobile (375px), tablet (768px), and desktop (1024px+) breakpoints showing new design with iiNe components and Tailwind layout and verify mockup at all three breakpoints is complete
+- [ ] 1.5 Create About page mockup (including Bio, Facts, AboutSite sub-pages) at key breakpoints and verify all three sub-page mockups exist
+- [ ] 1.6 Create mockups for Music, Photography, and Gaming pages at key breakpoints and verify all pages have responsive mockups
+- [ ] 1.7 Create Blog and blog-related component mockups (BlogPost, BlogFilters, BlogWidget) and verify blog UI is documented
+- [ ] 1.8 Create dark mode variant mockups showing all pages and components in dark theme (#010617 background, #e6e4e4 text) and verify dark mode design matches light mode structure with correct contrast
+- [ ] 1.9 Add Figma handoff documentation including spacing measurements, Tailwind class mappings for design tokens, responsive rules, and implementation notes and verify dev documentation is complete and accessible
+
+## 2. Tailwind CSS & PostCSS Setup
+
+- [ ] 2.1 Install tailwindcss, postcss, and autoprefixer via npm and verify they appear in package.json and node_modules
+- [ ] 2.2 Create tailwind.config.js with custom theme configuration including: custom colors (orange-primary #ff9900, blue-link #0066ff, dark-bg #010617, light-text #e6e4e4), font families (Questrial, Raleway), responsive breakpoints, and content array scanning src/ directory and verify config file exists with all custom theme values
+- [ ] 2.3 Create postcss.config.js with Tailwind CSS and autoprefixer plugins and verify PostCSS config exists and loads without errors
+- [ ] 2.4 Update vite.config.js to include CSS processing through PostCSS and verify vite config accepts PostCSS transformations
+- [ ] 2.5 Add Tailwind CSS directives (@tailwind base, components, utilities) to global styles or create new global CSS file and verify Tailwind directives are processed on build
+- [ ] 2.6 Test development build with `npm run dev` and verify no Tailwind CSS errors and dev server starts and CSS is loaded
+- [ ] 2.7 Test production build with `npm run build` and verify build completes, CSS is tree-shaken (unused utilities removed), and bundle size is acceptable (compare with Bootstrap baseline)
+
+## 3. iiNe Component Library Integration
+
+- [ ] 3.1 Install @eightrayedsun/iine v1.0.0-beta.1 via npm and verify package is in package.json and node_modules
+- [ ] 3.2 Verify iiNe's pre-compiled stylesheet loads automatically and all components are styled without manual style imports and verify at least one iiNe component is usable with correct styling
+- [ ] 3.3 Create a component mapping document mapping custom components (Header, MainNav, BlogWidget, etc.) to iiNe equivalents and verify mapping covers all existing components
+- [ ] 3.4 Create a small test page or component using iiNe Button, Card, and navigation components to verify API, props, events, and slots and verify test component renders correctly and accepts expected props
+- [ ] 3.5 Test iiNe components in both light and dark themes by toggling `.dark` class and verify components display correctly in both themes
+
+## 4. Dark Mode Implementation
+
+- [ ] 4.1 Update Tailwind config to enable dark mode using `class` strategy (darkMode: 'class') and verify dark: utilities are available in components
+- [ ] 4.2 Update ThemeSelector.vue to work with Tailwind dark mode: ensure toggle adds/removes `.dark` class on HTML root element and persists preference to localStorage and verify toggle switches `.dark` class and loads saved preference on page reload
+- [ ] 4.3 Update useApplicationStore to integrate with Tailwind dark mode class (isDarkTheme state reflects .dark class presence) and verify store state stays in sync with HTML class
+- [ ] 4.4 Review App.vue and other global components: add `dark:` prefixed Tailwind utilities for dark theme colors (bg-dark-bg, text-light-text) and verify dark utilities are present in templates
+- [ ] 4.5 Test all pages in dark mode and verify no elements are unstyled, text is readable (contrast >= 4.5:1), and interactive elements are visible and usable
+- [ ] 4.6 Migrate any remaining SCSS dark theme rules (e.g., `.dark { ... }` selectors) to Tailwind `dark:` utilities and verify all SCSS dark theme rules are replaced with Tailwind utilities
+
+## 5. Component Migration - Layout & Utility Components
+
+- [ ] 5.1 Migrate Header.vue to use iiNe equivalent (or iiNe header component + custom content) with Tailwind utilities, replace Bootstrap classes, add `dark:` utilities and verify Header displays correctly and dark theme works
+- [ ] 5.2 Migrate MainNav.vue to use iiNe navigation component or equivalent with Tailwind utilities and dark mode support and verify navigation renders and is interactive in both themes
+- [ ] 5.3 Migrate Spinner.vue and TagLine.vue to use Tailwind utilities for styling and verify Spinner and TagLine render correctly
+- [ ] 5.4 Migrate ThemeSelector.vue to integrate with iiNe Button component (if applicable) and ensure toggle works with dark mode class strategy and verify toggle functions correctly and updates theme
+- [ ] 5.5 Run existing tests for layout components and verify all layout component tests pass or are updated for new structure
+
+## 6. Component Migration - Page Components (Part 1)
+
+- [ ] 6.1 Migrate BlogWidget.vue to use iiNe Card and other components, replace Bootstrap classes with Tailwind utilities, add `dark:` variants and verify BlogWidget displays blog entries correctly with Tailwind styling
+- [ ] 6.2 Migrate DevelopmentNews.vue to use iiNe components and Tailwind utilities and verify DevelopmentNews displays correctly
+- [ ] 6.3 Migrate ImageGrid.vue to use iiNe components, Tailwind layout utilities (flex, grid), and responsive classes and verify ImageGrid displays images responsively at key breakpoints
+- [ ] 6.4 Migrate blog components (Author.vue, BlogFilters.vue, BlogPost.vue, BlogPosts.vue) to use iiNe components and Tailwind utilities and verify blog components render and are interactive
+- [ ] 6.5 Run existing tests for blog components and verify tests pass or are updated for new component structure
+
+## 7. Component Migration - Page Components (Part 2)
+
+- [ ] 7.1 Migrate all card and content display components (BlogPost, blog sub-components) to use iiNe Card component and Tailwind layout utilities and verify cards display with correct spacing and responsive behavior
+- [ ] 7.2 Migrate form and input components (if any) to use iiNe Input, Select, Button components and Tailwind form utilities and verify forms are functional and styled correctly
+- [ ] 7.3 Migrate custom styled elements (links, buttons, text utilities) to use Tailwind utilities (text-blue-link, text-orange-primary, btn variations) and verify all styled elements match Figma design
+
+## 8. View Pages Migration - Content Pages
+
+- [ ] 8.1 Migrate Home.vue page: replace Bootstrap grid/layout classes with Tailwind flex/grid, integrate iiNe components (cards, buttons, etc.), add `dark:` utilities to all elements and verify Home page renders correctly at mobile, tablet, and desktop breakpoints
+- [ ] 8.2 Migrate About.vue and About sub-pages (Bio.vue, Facts.vue, AboutSite.vue) to use iiNe components and Tailwind utilities, ensure responsive behavior and dark mode and verify About pages display correctly with all sections styled
+- [ ] 8.3 Migrate Music.vue page with any content components and Tailwind layout and verify Music page content is visible and properly styled
+- [ ] 8.4 Migrate Photography.vue page and Photos sub-pages (Gear.vue, Photos.vue, Projects.vue) to use iiNe components and Tailwind responsive utilities for image grids and verify photo pages display images responsively and correctly
+- [ ] 8.5 Migrate Gaming.vue page to use Tailwind utilities and iiNe components and verify Gaming page renders correctly
+
+## 9. Styling Cleanup & Migration
+
+- [ ] 9.1 Remove or migrate all custom SCSS variables from src/styles/variables.scss to Tailwind config (colors, fonts, etc.) and verify no components reference old SCSS variables
+- [ ] 9.2 Audit all component-level `<style>` blocks in Vue files: convert any remaining custom CSS to Tailwind utilities or delete if Tailwind covers it and verify no component has unnecessary custom CSS
+- [ ] 9.3 Remove all Bootstrap imports from App.vue and other files and verify Bootstrap CSS is not loaded (check dev tools Network tab)
+- [ ] 9.4 Remove Bootstrap from package.json and vite.config.js (if present) and verify Bootstrap is uninstalled and no build errors occur
+- [ ] 9.5 Delete or archive src/styles/variables.scss file and verify build completes without reference errors
+
+## 10. Testing & Validation
+
+- [ ] 10.1 Run full unit test suite `npm run test:unit` and verify all tests pass or are updated for new component/styling structure
+- [ ] 10.2 Manually test all pages in light theme at mobile (375px), tablet (768px), and desktop (1024px+) breakpoints and verify layout is responsive and matches Figma mockups
+- [ ] 10.3 Manually test all pages in dark theme at key breakpoints and verify dark mode displays correctly, contrast is adequate, and no elements are unstyled
+- [ ] 10.4 Test responsive breakpoint changes (window resize, dev tools device mode) and verify layouts adapt smoothly at Tailwind breakpoints (sm, md, lg, xl)
+- [ ] 10.5 Test dark theme toggle (ThemeSelector) on all pages and verify theme switches instantly and preference persists across page reloads
+- [ ] 10.6 Accessibility audit: check color contrast (WCAG AA 4.5:1 for normal text), keyboard navigation, and screen reader compatibility and verify all pages meet WCAG AA accessibility standards
+- [ ] 10.7 Performance audit: measure CSS bundle size, compare with Bootstrap baseline, verify tree-shaking is working and verify CSS bundle is smaller than Bootstrap version
+- [ ] 10.8 Test on actual devices or emulators (phone, tablet) to verify responsive design and touch interactions and verify app works correctly on mobile and tablet devices
+
+## 11. Documentation & Build Verification
+
+- [ ] 11.1 Update README.md with new Tailwind CSS and iiNe setup, build instructions, and links to Figma design system and verify README is complete and accurate
+- [ ] 11.2 Create or update DEVELOPMENT.md with Tailwind utilities guide, iiNe component usage patterns, dark mode implementation, and extending the design system and verify dev documentation is clear and helpful
+- [ ] 11.3 Verify dev build (`npm run dev`) runs without errors and all features work and verify dev server starts correctly
+- [ ] 11.4 Verify production build (`npm run build`) completes successfully, generates optimized CSS, and app runs in preview mode (`npm run serve`) and verify production build works correctly
+- [ ] 11.5 Update or finalize Figma design system as source of truth and add links to implementation PRs/commits and verify Figma documentation is complete and linked
+
+## 12. Cleanup & Finalization
+
+- [ ] 12.1 Review and remove any remaining Bootstrap class references in comments, documentation, or dead code and verify no Bootstrap references remain
+- [ ] 12.2 Ensure all custom SCSS or CSS-in-JS patterns are converted to Tailwind utilities and verify codebase uses only Tailwind for styling
+- [ ] 12.3 Verify ESLint passes (`npm run lint`) and fix any style or formatting issues and verify linting passes
+- [ ] 12.4 Final full-page visual regression test on all pages (light and dark themes) at all breakpoints and verify all pages match Figma mockups
+- [ ] 12.5 Create a summary of changes, deleted files, added dependencies, and breaking changes for release notes and verify release notes are complete
+
+## Workflow follow-up
+
+- Archive the change after all tasks are complete and project review/approval is obtained.
+- Verify the archived change integrates specs and design into the main specs repository.
