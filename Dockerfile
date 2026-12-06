@@ -1,5 +1,5 @@
 # build stage
-FROM node:18.19.0 as build-stage
+FROM node:26.14.0 as build-stage
 WORKDIR /
 COPY . .
 
