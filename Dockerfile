@@ -1,10 +1,11 @@
 # build stage
 FROM node:26.14.0 as build-stage
 WORKDIR /
+RUN npm install -g yarn
 COPY . .
 
 RUN yarn \
-    && yarn build 
+    && yarn build
 
 
 # production stage
