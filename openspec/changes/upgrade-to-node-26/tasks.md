@@ -22,12 +22,12 @@
 ## 5. Update Documentation and Commit
 
 - [x] 5.1 Update the project README or contributing guide (if one exists) to document Node 26 as the required/recommended Node version
-- [ ] 5.2 Commit all changes (Dockerfile, package.json if updated, documentation) with a clear message: "Upgrade Node from 18 to 26 LTS" and include any test results in the commit description
+- [x] 5.2 Commit all changes (Dockerfile, package.json if updated, documentation) with a clear message: "Upgrade Node from 18 to 26 LTS" and include any test results in the commit description
 
 ## 6. End-to-End Verification
 
-- [ ] 6.1 Build the Docker image using the updated Dockerfile and verify it completes without errors
-- [ ] 6.2 Verify the resulting image runs the application without Node version-related runtime errors
+- [x] 6.1 Build the Docker image using the updated Dockerfile and verify it completes without errors
+- [x] 6.2 Verify the resulting image runs the application without Node version-related runtime errors
 
 ## Workflow follow-up
 
