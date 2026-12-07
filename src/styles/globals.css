@@ -1,0 +1,30 @@
+@import url("https://fonts.googleapis.com/css?family=Questrial|Raleway");
+
+@import "tailwindcss";
+
+@config "../../tailwind.config.js";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Dark mode overrides */
+.dark {
+  color-scheme: dark;
+}
+
+.dark a {
+  @apply text-blue-300;
+}
+
+/* Component button styles - using custom color tokens */
+.btn-primary {
+  @apply px-4 py-2 text-white rounded hover:opacity-90 transition-opacity;
+  background-color: #ff9900;
+}
+
+.btn-secondary {
+  @apply px-4 py-2 text-white rounded hover:opacity-90 transition-opacity;
+  background-color: #0066ff;
+}
+
+.card-container {
+  @apply bg-white dark:bg-gray-900 rounded shadow-md p-4;
+}

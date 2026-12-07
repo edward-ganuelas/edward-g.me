@@ -1,47 +1,53 @@
 <template>
-    <div class="container">
-        <div class="row">
-            <div class="col-12 col-sm-8 subIntro">
-                <!-- <img src="../../assets/profile.jpg" class="profile" alt="Edward Ganuelas" v-if="false" /> -->
-                <h2>{{$t('about.header')}}</h2>
-                <p>A little something, something</p>
+    <div class="container mx-auto max-w-6xl px-4 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-8 gap-4 mb-6">
+            <div class="col-span-full md:col-span-6 md:col-start-2">
+                <!-- <img src="../../assets/profile.jpg" class="w-32 h-32 border border-white rounded-lg mb-4" alt="Edward Ganuelas" v-if="false" /> -->
+                <h2 class="text-3xl font-raleway font-bold text-gray-900 dark:text-light-text mb-2">{{$t('about.header')}}</h2>
+                <p class="text-gray-700 dark:text-light-text">A little something, something</p>
             </div>
         </div>
-        <div class="row sub-nav">
-            <div class="col-12">
-                <nav class="container">
-                    <ul class="row">
-                        <li class="col">
-                            <router-link to="/about/">
-                                <span class="ico"><i class="fas fa-user"></i></span>
-                                {{$t('about.nav.bio')}}
-                            </router-link>
-                        </li>
-                        <!-- <li class="col">
-                            <router-link to="/about/facts">
-                                <span class="icon"><i class="fas fa-info-circle"></i></span>
-                                    {{$t('about.nav.facts')}}
-                            </router-link>
-                        </li> -->
-                        <li class="col">
-                            <router-link to="/about/about-site">
-                                <span class="ico"><i class="fas fa-asterisk"></i></span>
-                                {{$t('about.nav.aboutSite')}}
-                            </router-link>
-                        </li>
-                    </ul>
-                </nav>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-12">
-                <router-view />
+        <div class="grid grid-cols-1 md:grid-cols-8 gap-4 mb-6 border-t border-blue-link dark:border-[#20425B] py-4">
+            <div class="col-span-full md:col-span-6 md:col-start-2">
+                <IiTabs
+                    id="about-tabs"
+                    label="About sections"
+                    :tabs="aboutTabs"
+                    :model-value="activeTab"
+                    @update:model-value="selectTab"
+                    class="w-full [&_.iine-tablist]:justify-stretch [&_.iine-tab]:flex-1 [&_.iine-tab]:text-blue-link dark:[&_.iine-tab]:text-blue-300"
+                >
+                    <template #bio>
+                        <router-view v-if="activeTab === 'bio'" />
+                    </template>
+                    <template #about-site>
+                        <router-view v-if="activeTab === 'about-site'" />
+                    </template>
+                </IiTabs>
             </div>
         </div>
     </div>
 </template>
 
 <script setup>
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useRoute, useRouter } from 'vue-router';
+import { IiTabs } from '@eightrayedsun/iine';
+
+const route = useRoute();
+const router = useRouter();
+const { t } = useI18n();
+const aboutTabs = computed(() => [
+    { id: 'bio', label: t('about.nav.bio') },
+    { id: 'about-site', label: t('about.nav.aboutSite') }
+]);
+const activeTab = computed(() => route.name === 'AboutSite' ? 'about-site' : 'bio');
+
+function selectTab(tab) {
+    router.push(tab === 'about-site' ? { name: 'AboutSite' } : { name: 'Bio' });
+}
+
 const meta =  {
     title: 'About',
     description: 'Personal Site of Edward Ganuelas',
@@ -71,47 +77,3 @@ const head = {
     }
 };
 </script>
-
-<!-- Add "scoped" attribute to limit CSS to this component only -->
-<style scoped lang="scss">
-.container {
-    margin-top: 18px;
-}
-img {
-    &.profile {
-        width: 120px;
-        height: 120px;
-        border: 1px solid #fff;
-        border-radius: 8px;
-        margin-bottom: 16px;
-    }
-}
-h2,
-h3 {
-    margin-bottom: 20px;
-}
-ul {
-    padding-left: 16px;
-    li {
-        margin-bottom: 8px;
-    }
-}
-nav ul {
-    li {
-    list-style-type: none;
-    border-right: 1px solid #0066ff;
-    text-align: center;
-    &:last-of-type {
-        border-right: none;
-    }
-    a {
-        &.router-link-exact-active {
-        text-decoration: none;
-        color: #212529;
-        cursor: default;
-        }
-    }
-    
-    }
-}
-</style>

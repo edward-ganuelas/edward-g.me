@@ -39,6 +39,7 @@ const messages = {
             header: 'A Random Quote I Like'
         },
         home: {
+            header: 'Home'
         },
         about,
         photography,
@@ -62,7 +63,7 @@ const messages = {
             album: 'Album'
         },
         gaming: {
-            header: 'gaming',
+            header: 'Gaming',
             mainContent: `<p>Gaming has been one of my oldest hobbies. My first console was a Nintendo Famicom then the Nintendo Gameboy light, the Sony PlayStation, 
             PlayStation 3, PlayStation 4', Nintendo DS, Nintendo Switch and PC games. My favorite genres to play are JRPGs, sport games, some shooters and adventure games. Below is a list
             of what I'm currently playing.`,

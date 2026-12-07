@@ -1,5 +1,5 @@
 <template>
-    <p class="blockquote">
+    <p class="mt-3 text-sm italic leading-[1.4] text-white/75">
         {{tagLine}}
     </p>
 </template>
@@ -13,7 +13,3 @@ defineProps({
     }
 })
 </script>
-
-<!-- Add "scoped" attribute to limit CSS to this component only -->
-<style scoped>
-</style>

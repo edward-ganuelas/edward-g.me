@@ -1,36 +1,38 @@
 <template>
-    <div class="container main-content">
-        <div class="row" v-if="latestPersonalPost">
-            <div class="col-12">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-12 card col-lg-9 offset-lg-2 sub-card shadow">
-                            <div v-if="latestPersonalPost">
-                                <blog-widget :post="latestPersonalPost" />
-                                <spinner :spin="spin" />
-                            </div>
+    <div class="container mx-auto max-w-6xl px-4 py-8 flex-1 self-center">
+        <div class="grid grid-cols-1 md:grid-cols-8 gap-4 mb-6">
+            <div class="col-span-full md:col-span-6 md:col-start-2">
+                <!-- <img src="../../assets/profile.jpg" class="w-32 h-32 border border-white rounded-lg mb-4" alt="Edward Ganuelas" v-if="false" /> -->
+                <h2 class="text-3xl font-raleway font-bold text-gray-900 dark:text-light-text mb-2">{{$t('home.header')}}</h2>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 gap-4 mb-4" v-if="latestPersonalPost">
+            <div class="col-span-1">
+                <div class="grid grid-cols-1 md:grid-cols-8 gap-4">
+                    <IiCard class="col-span-full md:col-span-6 md:col-start-2 bg-white dark:bg-dark-bg border border-blue-link dark:border-[#20425B] p-0">
+                        <div v-if="latestPersonalPost" class="p-4">
+                            <blog-widget :post="latestPersonalPost" />
+                            <spinner :spin="spin" />
                         </div>
-                    </div>
+                    </IiCard>
                 </div>
             </div>
         </div>
-        <div class="row" v-if="latestTechPost">
-            <div class="col-12">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-12 col-lg-9 offset-lg-2 card sub-card shadow">
-                            <div v-if="latestTechPost">
-                                <development-news :post="latestTechPost" />
-                                <spinner :spin="spin" />
-                            </div>
+        <div class="grid grid-cols-1 gap-4" v-if="latestTechPost">
+            <div class="col-span-1">
+                <div class="grid grid-cols-1 md:grid-cols-8 gap-4">
+                    <IiCard class="col-span-full md:col-span-6 md:col-start-2 bg-white dark:bg-dark-bg border border-blue-link dark:border-[#20425B] p-0">
+                        <div v-if="latestTechPost" class="p-4">
+                            <development-news :post="latestTechPost" />
+                            <spinner :spin="spin" />
                         </div>
-                    </div>
+                    </IiCard>
                 </div>
             </div>
         </div>
-        <div class="row" v-if="disableBlog === true">
-            <div class="col-12 blog-disabled">
-                <p>The blog is currently disabled</p>
+        <div class="grid grid-cols-1 md:grid-cols-8 gap-4 text-center" v-if="disableBlog === true">
+            <div class="col-span-full md:col-span-6 md:col-start-2">
+                <p class="text-gray-700 dark:text-light-text">The blog is currently disabled</p>
             </div>
         </div>
     </div>
@@ -40,6 +42,7 @@
 import DevelopmentNews from '@/components/DevelopmentNews.vue';
 import BlogWidget from '@/components/BlogWidget.vue';
 import Spinner from '@/components/Spinner.vue';
+import { IiCard } from '@eightrayedsun/iine';
 import moment from 'moment';
 import _ from 'lodash';
 import client from '@/directus';
@@ -74,31 +77,31 @@ async function getAllPosts() {
 
 const personalPosts = computed(() => {
     if (!_.isObject(blogPosts.value)){
-        return;
+        return [];
     }
-    const blogPosts = _.cloneDeep(blogPosts.value);
-    return blogPosts.filter(post => post.blog_type === BLOG_TYPES.PERSONAL);
+    const posts = _.cloneDeep(blogPosts.value);
+    return posts.filter(post => post.blog_type === BLOG_TYPES.PERSONAL);
 });
 const techPost = computed(() => {
     if (!_.isObject(blogPosts.value)){
-        return;
+        return [];
     }
-    const blogPosts = _.cloneDeep(blogPosts.value);
-    return blogPosts.filter(post => post.blog_type === BLOG_TYPES.TECH);
+    const posts = _.cloneDeep(blogPosts.value);
+    return posts.filter(post => post.blog_type === BLOG_TYPES.TECH);
 });
 const latestPersonalPost = computed(() =>{
     if (disableBlog.value === true) {
         return null;
     }
-    const personalPosts = personalPosts.value;
-    return _.orderBy(personalPosts, (o) => moment(o.publish_date, 'YYYY-MM-D').unix(), ['desc'])[0];
+    const posts = personalPosts.value || [];
+    return _.orderBy(posts, (o) => moment(o.publish_date, 'YYYY-MM-D').unix(), ['desc'])[0];
 });
 const latestTechPost = computed(() => {
     if (disableTechPost.value === true) {
         return null;
     }
-    const techPosts = techPosts.value;
-    return _.orderBy(techPosts, (o) => moment(o.publish_date, 'YYYY-MM-D').unix(), ['desc'])[0];
+    const posts = techPost.value || [];
+    return _.orderBy(posts, (o) => moment(o.publish_date, 'YYYY-MM-D').unix(), ['desc'])[0];
 })
 
 const head = computed(() => {
@@ -122,44 +125,6 @@ onBeforeMount(async () => {
 })
 </script>
 
-
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped lang="scss">
-.main-content {
-    margin-top: 32px;
-    flex: 0 1 auto;
-    align-self: center;
-    > .row {
-        margin-bottom: 18px;
-    }
-    @media (min-width: 1024px) {
-        margin-top: 0;
-    }
-}
-.sub-card{
-    padding: 0;
-    margin-bottom: 2px;     
-    display: flex;
-    align-items: baseline;
-    flex-direction: row;
-    & > * {
-        flex: 0 1 auto;
-        width: 100%;
-        padding: 15px;
-        align-self: center;
-        @media (min-width: 768px) {
-            padding-top: 0;
-            padding-bottom: 0;
-        }
-    }
-    margin-bottom: 18px;
-    @media (min-width: 768px) {
-        margin-bottom: 0;
-        max-height: 400px;
-        height: 100vh;
-    }
-}
-.blog-disabled {
-    text-align: center;
-}
 </style>

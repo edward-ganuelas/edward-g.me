@@ -1,33 +1,29 @@
 <template>
-    <div v-bind:class="[{'dark-theme': darkTheme}]">
+    <div class="min-h-screen bg-white dark:bg-dark-bg text-gray-900 dark:text-light-text">
         <header-component ref="header" />
-        <main-nav />
-        <div id="page-wrap" class="content-wrapper">
+        <main id="page-wrap" class="content-wrapper">
             <router-view />
-        </div>
+        </main>
     </div>
 </template>
 
 <script setup>
 import HeaderComponent from '@/components/Header.vue';
-import MainNav from '@/components/MainNav.vue';
 import _ from 'lodash';
-import { ref, computed } from 'vue';
+import { onMounted } from 'vue';
 import { useApplicationStore } from '@/store/useApplicationStore';
 
 const store = useApplicationStore()
 
-const darkTheme = computed(() => store.isDarkTheme )
+// Initialize dark mode from localStorage/HTML class on app mount
+onMounted(() => {
+    store.initDarkMode();
+})
 </script>
 
 <style lang="scss">
 @import url("https://fonts.googleapis.com/css?family=Questrial|Raleway");
-@import "bootstrap/scss/bootstrap-reboot.scss";
-@import "bootstrap/scss/bootstrap-grid.scss";
-@import "bootstrap/scss/_buttons.scss";
-@import "bootstrap/scss/_button-group.scss";
-@import "bootstrap/scss/_card.scss";
-@import "@/styles/variables.scss";
+
 html,
 body {
     font-family: "Questrial", sans-serif;
@@ -41,27 +37,9 @@ body {
     }
 }
 body, #app{
-    .dark-theme, .dark{
-        background-color: #010617;
-        color: #e6e4e4;
-        a{
-            color: #20425B
-        }
-        .card{
-            background-color: #010617;
-            border-color: #20425B;
-        }
-        .theme-toggle{
-            background-color: #bd471a;
-            border-color: #f78703;
-        }
-    }
 }
 #app {
-    @media (min-width: 1024px) {
-        max-height: 100vh;
-        overflow: hidden;
-    }
+    min-height: 100vh;
 }
 h1,
 h2,
@@ -72,13 +50,14 @@ h4 {
 a {
     color: #0066ff;
 }
+
+:global(.dark) a {
+    color: #0066ff;
+}
 .dissapear {
     display: none;
 }
 
-.btn {
-    border-radius: 15px;
-}
 .shadow {
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
     transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
@@ -86,37 +65,12 @@ a {
         box-shadow: 0 14px 28px rgba(255,153,0,0.25), 0 10px 10px rgba(255,153,0,0.22);
     }
 }
-.card{
-    padding: 25px 0;
-    background-color: $cardBackgroundColor;
-    border-color: #0066FF;
 
-    button {
-        background-color: $buttonGrey;
-        border-color: $buttonGrey;
-    }
-}
 .subIntro {
     margin-bottom: 18px;
 }
-.sub-nav{
-    background-color: $orange;
-    border-radius: 5px;
-    nav {
-        ul {
-            li {
-                margin-bottom: 0;
-            }
-        }
-    }
-}
 .content-wrapper {
-    @media (min-width: 1024px) {
-        max-height: calc(100vh - #{$headerHeight + 5px});
-        overflow-y: auto;
-        height: 100vh;
-        display: flex;
-    }
+    display: flex;
 }
 .widget {
     display: flex;
