@@ -1,5 +1,11 @@
 <template>
     <div class="container mx-auto max-w-6xl px-4 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-8 gap-4 mb-6">
+            <div class="col-span-full md:col-span-6 md:col-start-2">
+                <!-- <img src="../../assets/profile.jpg" class="w-32 h-32 border border-white rounded-lg mb-4" alt="Edward Ganuelas" v-if="false" /> -->
+                <h2 class="text-3xl font-raleway font-bold text-gray-900 dark:text-light-text mb-2">{{$t('gaming.header')}}</h2>
+            </div>
+        </div>
         <div class="grid grid-cols-1 md:grid-cols-8 gap-4">
             <div class="col-span-1">
                 <h3 class="sr-only">{{$t('gaming.header')}}</h3>
