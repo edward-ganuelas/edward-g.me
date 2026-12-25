@@ -1,31 +1,29 @@
 <template>
-    <div class="container-fluid header">
-        <div class="row">
-            <div class="col-12">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-12">
-                            <h1>
-                                <router-link to="/">
-                                    <svg width="200" height="60">
-                                        <text x="0" y="40">edward-g.me</text>
-                                    </svg>
-                                </router-link>
-                                <span>{{content.subHero}}</span>
-                            </h1>
-                            <tag-line :tagLine=selectedTagLine />
-                        </div>
-                    </div>
-                </div>
+    <IiHeader class="bg-blue-link shadow-[0_1px_0_rgb(1_6_23/12%)] dark:bg-blue-600 lg:!flex-col lg:!items-stretch lg:!justify-start lg:px-8 lg:py-5 lg:[&_.iine-header-navigation]:w-full">
+        <div class="min-w-0">
+            <div class="min-w-0 lg:max-w-lg">
+                <router-link
+                    to="/"
+                    class="font-raleway text-[1.75rem] font-bold leading-[1.1] !text-slate-50 no-underline hover:!text-orange-primary"
+                >
+                    edward-g.me
+                </router-link>
+                <div class="mt-1 text-base leading-[1.4] text-white/90">{{content.subHero}}</div>
+                <tag-line :tagLine=selectedTagLine />
             </div>
         </div>
-    </div>
+        <template #navigation>
+            <main-nav />
+        </template>
+    </IiHeader>
 </template>
 
 <script setup>
 import hila from '@eightrayedsun/hila';
 import _ from 'lodash';
 import TagLine from '@/components/TagLine.vue';
+import MainNav from '@/components/MainNav.vue';
+import { IiHeader } from '@eightrayedsun/iine';
 import { ref, onBeforeMount } from 'vue';
 import { useRouter } from 'vue-router'
 
@@ -72,51 +70,3 @@ router.afterEach(()=>{
     setTagLine();
 });
 </script>
-
-
-<!-- Add 'scoped' attribute to limit CSS to this component only -->
-<style scoped lang="scss">
-@import "@/styles/variables.scss";
-h1 {
-    a {
-        text-decoration: none;
-        color: #212529;
-    }
-    span{
-        font-size: 1rem;
-        font-family: "Questrial", sans-serif;
-        font-weight: normal;
-        display: block;
-    }
-    @media (min-width: 1024px) {
-        margin-top: 24px;
-    }
-}
-.header {
-    background-color: #0066ff;
-    border-bottom-right-radius: 5px;
-    border-bottom-left-radius: 5px;
-    height: $headerMobileHeight;
-    @media (min-width: 1024px) {
-        height: $headerHeight;
-        padding-bottom: 18px;
-    }
-}
-.change-theme{
-    margin: 30px auto 30px auto;
-    display: block;
-}
-.dark-theme{
-    .theme-toggle{
-        background-color: #1900ff;
-        border-color: #1900ff;
-        color: #C0C0C0;
-    }
-    h1{
-        a{
-        color: #C0C0C0!important;
-        }
-    }
-}
-
-</style>

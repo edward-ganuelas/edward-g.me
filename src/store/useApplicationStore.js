@@ -1,5 +1,6 @@
 import { defineStore } from "pinia";
-import { ref } from "vue";
+import { ref, watch } from "vue";
+import { applyIineTheme } from "@/theme/iine";
 
 export const useApplicationStore = defineStore('application', () => {
     const blogPosts = ref('');
@@ -8,5 +9,23 @@ export const useApplicationStore = defineStore('application', () => {
     const filter = ref('');
     const isDarkTheme = ref(false);
 
-    return { blogPosts, blogTags, tags, filter, isDarkTheme }
+    function initDarkMode() {
+        const savedTheme = localStorage.getItem('theme');
+        isDarkTheme.value = savedTheme === 'dark';
+        applyTheme(isDarkTheme.value);
+    }
+
+    function setDarkMode(darkMode) {
+        isDarkTheme.value = darkMode;
+    }
+
+    function applyTheme(darkMode) {
+        document.documentElement.classList.toggle('dark', darkMode);
+        localStorage.setItem('theme', darkMode ? 'dark' : 'light');
+        applyIineTheme(darkMode);
+    }
+
+    watch(isDarkTheme, applyTheme);
+
+    return { blogPosts, blogTags, tags, filter, isDarkTheme, initDarkMode, setDarkMode }
 })

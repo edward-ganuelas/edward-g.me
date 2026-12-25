@@ -1,31 +1,31 @@
 <template>
-    <p class="author card-subtitle" v-if="author">{{author.name}}</p>
+    <p class="author text-sm text-gray-600 dark:text-light-text mb-3" v-if="author">{{author.name}}</p>
 </template>
 
-<script>
+<script setup>
 import client from '@/directus';
 import Author from '@/classes/author';
+import { ref, onBeforeMount } from 'vue';
 
-export default {
-    name: 'Author',
-    props: ['authorId'],
-    data() {
-        return {
-            author: null
-        };
-    },
-    methods: {
-        getAuthor() {
-            return client.getUser(this.authorId, {
-                fields: ['first_name', 'last_name']
-            });
-        }
-    },
-    async beforeMount() {
-        const author = await this.getAuthor();
-        this.author = new Author(author.data.first_name, author.data.last_name);
+const props = defineProps({
+    authorId: {
+        type: [String, Number],
+        required: true
     }
-};
+});
+
+const author = ref(null);
+
+async function getAuthor() {
+    return client.getUser(props.authorId, {
+        fields: ['first_name', 'last_name']
+    });
+}
+
+onBeforeMount(async () => {
+    const response = await getAuthor();
+    author.value = new Author(response.data.first_name, response.data.last_name);
+});
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
