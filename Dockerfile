@@ -1,16 +1,17 @@
 # build stage
-FROM node:26.14.0 as build-stage
-WORKDIR /
-RUN npm install -g yarn
-COPY . .
+FROM node:26.14.0 AS build-stage
+WORKDIR /app
 
-RUN yarn \
-    && yarn build
+COPY package.json package-lock.json ./
+RUN npm ci
+
+COPY . .
+RUN npm run build
 
 
 # production stage
-FROM nginx:stable-alpine as production-stage
-COPY --from=build-stage /dist/. /usr/share/nginx/html
+FROM nginx:stable-alpine AS production-stage
+COPY --from=build-stage /app/dist/. /usr/share/nginx/html
 EXPOSE 80
 EXPOSE 443
 CMD ["nginx", "-g", "daemon off;"]
