@@ -33,4 +33,4 @@ jobs:
         context: .
         file: ./Dockerfile
         push: false
-        secrets: npmrc=${{ runner.temp }}/.npmrc
+        secret-files: npmrc=${{ runner.temp }}/.npmrc
