@@ -14,6 +14,7 @@ import Photography from '@/views/Photography.vue';
 import Photos from '@/views/Photos/Photos.vue';
 import Projects from '@/views/Photos/Projects.vue';
 import Gaming from '@/views/Gaming.vue';
+import IiNeTest from '@/views/IiNeTest.vue';
 
 export default createRouter({
     history: createWebHashHistory(),
@@ -97,6 +98,11 @@ export default createRouter({
             beforeEnter: () => {
                 return { name: 'Home'}
             }
+        },
+        {
+            path: '/iine-test',
+            name: 'IiNeTest',
+            component: IiNeTest
         },
     ]
 })

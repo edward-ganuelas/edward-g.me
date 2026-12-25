@@ -1,39 +1,33 @@
 <template>
-    <div class="themeSelector">
-        <div class="btn-group" role="group" aria-label="Select Your Theme">
-            <button type="button" class="btn btn-light" @click="changeTheme('light')">Light</button>
-            <button type="button" class="btn btn-dark" @click="changeTheme('dark')">Dark</button>
-        </div>
+    <div class="flex gap-2" role="group" aria-label="Color theme">
+        <IiButton
+            @click="changeTheme(false)"
+            class="text-sm"
+            :class="{ 'ring-2 ring-white ring-offset-2 ring-offset-blue-link': !store.isDarkTheme }"
+            :aria-pressed="!store.isDarkTheme"
+        >
+            Light
+        </IiButton>
+        <IiButton
+            @click="changeTheme(true)"
+            class="text-sm"
+            :class="{ 'ring-2 ring-orange-primary ring-offset-2 ring-offset-blue-link': store.isDarkTheme }"
+            :aria-pressed="store.isDarkTheme"
+        >
+            Dark
+        </IiButton>
     </div>
 </template>
 
 <script setup>
 import { useApplicationStore } from '@/store/useApplicationStore';
-const store = useApplicationStore()
+import { IiButton } from '@eightrayedsun/iine';
 
-const emits = defineEmits(['clicked'])
+const store = useApplicationStore();
+const emits = defineEmits(['clicked']);
 
-function changeTheme(theme){
-    const body = document.querySelector('body');
-    switch(theme){
-    case 'light':
-        store.isDarkTheme = false;
-        body.classList.replace('dark', 'light');
-        break;
-    case 'dark':
-        store.isDarkTheme = true;
-        body.classList.replace('light', 'dark');
-        break;
-    }
+function changeTheme(isDarkTheme) {
+    store.setDarkMode(isDarkTheme);
     emits('clicked');
 }
 </script>
-
-<!-- Add "scoped" attribute to limit CSS to this component only -->
-<style scoped lang="scss">
-.themeSelector{
-    margin: 0 auto;
-    width: 50%;
-    text-align: center;
-}
-</style>

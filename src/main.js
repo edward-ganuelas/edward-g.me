@@ -6,7 +6,13 @@ import router from './router'
 import i18n from '@/copy/site-copy';
 import VueGtagPlugin from 'vue-gtag';
 import { createPinia } from 'pinia';
+import { IiNe } from '@eightrayedsun/iine';
+import { getIineTheme } from '@/theme/iine';
+import '@eightrayedsun/iine/style.css';
+import '@/styles/globals.css';
 
+const isDarkTheme = localStorage.getItem('theme') === 'dark';
+document.documentElement.classList.toggle('dark', isDarkTheme);
 
 const app = createApp(App)
 const pinia = createPinia()
@@ -19,5 +25,6 @@ app.use(VueGtagPlugin, {
     }
 }, router)
 app.use(pinia)
+app.use(IiNe, { theme: getIineTheme(isDarkTheme) });
 
 app.mount('#app');

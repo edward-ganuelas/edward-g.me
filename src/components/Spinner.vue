@@ -1,12 +1,12 @@
 <template>
     <div class="row" v-if="spin">
         <div class="col-12">
-            <div class="spinner">
-                <div class="rect1"></div>
-                <div class="rect2"></div>
-                <div class="rect3"></div>
-                <div class="rect4"></div>
-                <div class="rect5"></div>
+            <div class="flex justify-center mx-auto w-[50px] h-10 text-[10px] my-[100px]">
+                <div class="bg-gray-800 dark:bg-light-text h-full w-1.5 inline-block animate-pulse" style="animation-delay: 0s;"></div>
+                <div class="bg-gray-800 dark:bg-light-text h-full w-1.5 inline-block animate-pulse" style="animation-delay: -1.1s;"></div>
+                <div class="bg-gray-800 dark:bg-light-text h-full w-1.5 inline-block animate-pulse" style="animation-delay: -1s;"></div>
+                <div class="bg-gray-800 dark:bg-light-text h-full w-1.5 inline-block animate-pulse" style="animation-delay: -0.9s;"></div>
+                <div class="bg-gray-800 dark:bg-light-text h-full w-1.5 inline-block animate-pulse" style="animation-delay: -0.8s;"></div>
             </div>
         </div>
     </div>
@@ -24,66 +24,4 @@ defineProps({
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped lang="scss">
-//Much love from http://tobiasahlin.com/spinkit/
-.spinner {
-    margin: 100px auto;
-    width: 50px;
-    height: 40px;
-    text-align: center;
-    font-size: 10px;
-}
-
-.spinner > div {
-    background-color: #333;
-    height: 100%;
-    width: 6px;
-    display: inline-block;
-
-    -webkit-animation: sk-stretchdelay 1.2s infinite ease-in-out;
-    animation: sk-stretchdelay 1.2s infinite ease-in-out;
-}
-
-.spinner .rect2 {
-    -webkit-animation-delay: -1.1s;
-    animation-delay: -1.1s;
-}
-
-.spinner .rect3 {
-    -webkit-animation-delay: -1s;
-    animation-delay: -1s;
-}
-
-.spinner .rect4 {
-    -webkit-animation-delay: -0.9s;
-    animation-delay: -0.9s;
-}
-
-.spinner .rect5 {
-    -webkit-animation-delay: -0.8s;
-    animation-delay: -0.8s;
-}
-
-@-webkit-keyframes sk-stretchdelay {
-    0%,
-    40%,
-    100% {
-        -webkit-transform: scaleY(0.4);
-    }
-    20% {
-        -webkit-transform: scaleY(1);
-    }
-}
-
-@keyframes sk-stretchdelay {
-  0%,
-  40%,
-  100% {
-    transform: scaleY(0.4);
-    -webkit-transform: scaleY(0.4);
-  }
-  20% {
-    transform: scaleY(1);
-    -webkit-transform: scaleY(1);
-  }
-}
 </style>

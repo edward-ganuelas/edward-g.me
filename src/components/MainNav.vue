@@ -1,155 +1,66 @@
 <template>
-    <div class="container nav">
-        <div v-if="shouldShowHamburgerMenu" class="row">
-            <div class="col-6 offset-6 hamburger">
-                <button @click="toggleDrawer">
-                    <i v-if="!isDrawerOpen" class="fas fa-bars"></i>
-                    <i v-if="isDrawerOpen" class="fas fa-times"></i>
-                </button>
-            </div>
-        </div>
-        <div v-if="isDrawerOpen" class="row">
-            <div class="col-12">
-                <nav>
-                    <ul>
-                        <li>
-                            <router-link to="/">
-                                <span class='ico'><i class='fas fa-home'></i></span>
-                                {{$t('nav.home')}}
-                            </router-link>
-                        </li>
-                        <li>
-                            <router-link to="/about">
-                                <span class='ico'><i class="fas fa-info-circle"></i></span>
-                                {{$t('nav.about')}}
-                            </router-link>
-                        </li>
-                        <!-- <li>
-                            <router-link to="/blog">
-                                <span class='ico'><i class="fas fa-file-alt"></i></span>
-                                    Blog
-                            </router-link>
-                        </li> -->
-                        <!-- <li>
-                            <router-link to="/photography">
-                                <span class='ico'><i class="fas fa-camera-retro"></i></span>
-                                {{$t('nav.photography')}}
-                            </router-link>
-                        </li> -->
-                        <li>
-                            <router-link to="/music">
-                                <span class="ico"><i class="fas fa-music"></i></span>
-                                {{$t('nav.music')}}
-                            </router-link>
-                        </li>
-                        <li>
-                            <router-link to="/gaming">
-                                <span class="ico"><i class="fas fa-gamepad"></i></span>
-                                {{$t('nav.gaming')}}
-                            </router-link>
-                        </li>
-                        <li>
-                            <a href="https://www.linkedin.com/in/epganuelas/" target="_blank" rel="noopener noreferrer" @click="tracking('linkedin')">
-                            <span class='ico'><i class='fab fa-linkedin'></i></span>
-                                Linkedin
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://github.com/edward-ganuelas" target="_blank" rel="noopener noreferrer" @click="tracking('github')">
-                                <span class='ico'><i class='fab fa-github'></i></span>
-                                Github
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://eightrayedsun.com/" target="_blank" rel="noopener noreferrer" @click="tracking('eightrayedsun')">
-                                <span class='ico'><i class="fas fa-sun"></i></span>
-                                EightRayedSun
-                            </a>
-                        </li>
-                    </ul>
-                </nav>
-            </div>
-        </div>
-    </div>
+    <IiNav
+        id="main-navigation"
+        label="Main navigation"
+        class="w-fit rounded-2xl border border-white/25 bg-slate-950/20 p-1.5 text-white shadow-[0_6px_16px_rgb(1_6_23/18%)] max-lg:p-2 lg:w-full lg:px-4 lg:[&_.iine-nav-menu]:w-full lg:[&_.iine-nav-list]:justify-between lg:[&_.iine-nav-list]:gap-1 [&_.iine-nav-trigger]:rounded-full [&_.iine-nav-trigger]:border-2 [&_.iine-nav-trigger]:!border-[#ff9900] [&_.iine-nav-trigger]:p-2 [&_.iine-nav-trigger]:text-[#ff9900]"
+    >
+        <IiNavItem>
+            <template #link="{ attrs }">
+                <router-link to="/" v-bind="attrs" :class="navLinkClasses">
+                    <span class="text-[#ff9900]"><i class='fas fa-home'></i></span>
+                    {{$t('nav.home')}}
+                </router-link>
+            </template>
+        </IiNavItem>
+        <IiNavItem>
+            <template #link="{ attrs }">
+                <router-link to="/about" v-bind="attrs" :class="navLinkClasses">
+                    <span class="text-[#ff9900]"><i class="fas fa-info-circle"></i></span>
+                    {{$t('nav.about')}}
+                </router-link>
+            </template>
+        </IiNavItem>
+        <IiNavItem>
+            <template #link="{ attrs }">
+                <router-link to="/music" v-bind="attrs" :class="navLinkClasses">
+                    <span class="text-[#ff9900]"><i class="fas fa-music"></i></span>
+                    {{$t('nav.music')}}
+                </router-link>
+            </template>
+        </IiNavItem>
+        <IiNavItem>
+            <template #link="{ attrs }">
+                <router-link to="/gaming" v-bind="attrs" :class="navLinkClasses">
+                    <span class="text-[#ff9900]"><i class="fas fa-gamepad"></i></span>
+                    {{$t('nav.gaming')}}
+                </router-link>
+            </template>
+        </IiNavItem>
+        <IiNavItem href="https://www.linkedin.com/in/epganuelas/" target="_blank" rel="noopener noreferrer" @click="tracking('linkedin')" :class="navLinkClasses">
+            <span class="text-[#ff9900]"><i class='fab fa-linkedin'></i></span>
+            Linkedin
+        </IiNavItem>
+        <IiNavItem href="https://github.com/edward-ganuelas" target="_blank" rel="noopener noreferrer" @click="tracking('github')" :class="navLinkClasses">
+            <span class="text-[#ff9900]"><i class='fab fa-github'></i></span>
+            Github
+        </IiNavItem>
+        <IiNavItem href="https://eightrayedsun.com/" target="_blank" rel="noopener noreferrer" @click="tracking('eightrayedsun')" :class="navLinkClasses">
+            <span class="text-[#ff9900]"><i class="fas fa-sun"></i></span>
+            EightRayedSun
+        </IiNavItem>
+    </IiNav>
 </template>
 
 <script setup>
 import { event } from 'vue-gtag';
-import { onMounted, onBeforeUnmount, ref, computed } from 'vue';
+import { IiNav, IiNavItem } from '@eightrayedsun/iine';
 
-const isDrawerOpen = ref(true);
-const viewportWidth = ref(0);
+const navLinkClasses = 'flex min-w-14 items-center justify-center gap-2 rounded-xl px-2.5 py-2 text-center text-sm font-bold leading-[1.15] !text-gray-800 no-underline transition-colors hover:bg-blue-link/10 hover:!text-gray-950 focus-visible:bg-blue-link/10 focus-visible:!text-gray-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-link [&.router-link-active]:bg-blue-link/10 [&.router-link-active]:!text-gray-950 dark:!text-white dark:hover:bg-white/15 dark:hover:!text-white dark:focus-visible:bg-white/15 dark:focus-visible:!text-white dark:[&.router-link-active]:bg-white/20 dark:[&.router-link-active]:!text-white lg:!text-white lg:hover:bg-white/15 lg:hover:!text-white lg:focus-visible:bg-white/15 lg:focus-visible:!text-white lg:[&.router-link-active]:bg-white/20 lg:[&.router-link-active]:!text-white';
+
 function tracking(site) {
     event('click', {
         eventCategory: `Clicked ${site}`,
         eventAction: 'click'
     });
 }
-function toggleDrawer() {
-    isDrawerOpen.value = !isDrawerOpen.value;
-}
-
-function onResize() {
-    viewportWidth.value = window.innerWidth;
-}
-
-const shouldShowHamburgerMenu = computed(() => {
-    if (viewportWidth.value < 1024) {
-        return true;
-    }
-    return false;
-});
-
-onMounted(() => {
-    viewportWidth.value = window.innerWidth;
-    if (viewportWidth.value < 1024) {
-        isDrawerOpen.value = false;
-    }
-    window.addEventListener('resize', onResize);
-})
-
-onBeforeUnmount(() => {
-    window.removeEventListener('resize', this.onResize);
-})
 </script>
-
-<!-- Add "scoped" attribute to limit CSS to this component only -->
-<style lang="scss" scoped>
-nav {
-    background-color: #ff9900;
-    margin-top: 8px;
-    margin-bottom: 8px;
-    border-radius: 15px;
-    ul {
-    display: flex;
-    width: 100%;
-    list-style-type: none;
-    padding: 16px;
-    flex-direction: row;
-    flex-wrap: wrap;
-    li {
-        flex: 1 0 auto;
-        width: 100%;
-        a {
-            text-align: center;
-            display: block;
-            span {
-                display: block;
-            }
-        }
-        @media (min-width: 1024px) {
-            display: inline;
-            width: auto;
-        }
-    }
-}
-}
-.hamburger{
-    padding: 18px;
-    text-align: right;
-    button {
-        border: none;
-    }
-}
-
-</style>
