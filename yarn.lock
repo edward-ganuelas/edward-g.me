@@ -2205,10 +2205,10 @@ vite@^6.2.2:
   optionalDependencies:
     fsevents "~2.3.3"
 
-vue-carousel-3d@^0.2.0:
-  version "0.2.0"
-  resolved "https://registry.npmjs.org/vue-carousel-3d/-/vue-carousel-3d-0.2.0.tgz"
-  integrity sha512-soZChzi9l81pvK0xgXlfEO+E2Oc1Uj9UPAC/KOBLJHr2VPDQwwybP3CVwlOlDRBeZF/KGn0oEtjQ6YjtjHW2ew==
+vue-carousel-3d@^2.1.1:
+  version "2.1.1"
+  resolved "https://registry.yarnpkg.com/vue-carousel-3d/-/vue-carousel-3d-2.1.1.tgz#46b5cf238deb010e55634e0fe6c241fd6f45e70a"
+  integrity sha512-gVtEtaQmo9y5+gJd1RX0bnSVis9BwJKufc4T9KdVTE/bqm5AuOvN9kUOQNcmt2WhKVXnaQY1sNC3hMWLKvoNuQ==
 
 vue-component-type-helpers@^3.0.0:
   version "3.4.4"
