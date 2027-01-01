@@ -2233,10 +2233,10 @@ vue-eslint-parser@^9.4.3:
     lodash "^4.17.21"
     semver "^7.3.6"
 
-vue-gtag@^2.1.0:
-  version "2.1.0"
-  resolved "https://registry.npmjs.org/vue-gtag/-/vue-gtag-2.1.0.tgz"
-  integrity sha512-lnEiHtNkw37lUug36n023uYWRaFz7s2Wk12G+hdzrTKwWwTBuq0Mcd5e0zH65aKPZRWT+51C6LUHZShpTPiMng==
+vue-gtag@^3.7.1:
+  version "3.7.1"
+  resolved "https://registry.yarnpkg.com/vue-gtag/-/vue-gtag-3.7.1.tgz#ab1edbc676a700027933a045013e3122d70ad029"
+  integrity sha512-V4S+ks1p/VdfTrxZrgrAjwdcBp3rGjuR4Ts/9KmNOeGlcATOsLZRjIxkrIDWW6oHy7HM4zcviYDEb2QOR9+AKQ==
 
 vue-i18n@11:
   version "11.1.2"
